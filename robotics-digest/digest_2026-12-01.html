@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robotics arXiv Digest — 2026-12-01</title>
+<style>
+:root {
+  --bg: #f8f9fa; --card-bg: #ffffff; --text: #1a1a2e; --text-secondary: #555;
+  --accent: #2563eb; --border: #e2e8f0; --gold: #f59e0b;
+  --cat1: #2563eb; --cat2: #7c3aed; --cat3: #dc2626; --cat4: #059669;
+  --cat5: #d97706; --cat6: #0891b2; --cat7: #be185d; --cat8: #4b5563;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+.container { max-width: 900px; margin: 0 auto; padding: 20px; }
+header { text-align: center; padding: 40px 20px 30px; }
+header h1 { font-size: 2rem; margin-bottom: 8px; }
+header .date { font-size: 1.1rem; color: var(--text-secondary); }
+.header-stats { display: flex; gap: 12px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+.header-stats .stat { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 4px 14px; font-size: 0.85rem; color: var(--text-secondary); }
+.badge-claude { background: linear-gradient(135deg, #d4a574, #c2956b); color: white; border: none; font-weight: 600; }
+.landscape { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-bottom: 30px; }
+.landscape h2 { font-size: 1.3rem; margin-bottom: 16px; color: var(--accent); }
+.landscape p { margin-bottom: 14px; color: var(--text-secondary); font-size: 0.95rem; }
+.category-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-bottom: 30px; }
+.category-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px; transition: box-shadow .2s; }
+.category-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+.category-card h3 { font-size: 0.95rem; margin-bottom: 6px; }
+.category-card .cat-desc { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 8px; }
+.category-card ul { list-style: none; padding: 0; }
+.category-card li { font-size: 0.8rem; color: var(--text-secondary); padding: 2px 0; }
+.cat-border-1 { border-left: 4px solid var(--cat1); }
+.cat-border-2 { border-left: 4px solid var(--cat2); }
+.cat-border-3 { border-left: 4px solid var(--cat3); }
+.cat-border-4 { border-left: 4px solid var(--cat4); }
+.cat-border-5 { border-left: 4px solid var(--cat5); }
+.cat-border-6 { border-left: 4px solid var(--cat6); }
+.cat-border-7 { border-left: 4px solid var(--cat7); }
+.cat-border-8 { border-left: 4px solid var(--cat8); }
+.section-header { padding: 14px 20px; border-radius: 10px; margin: 30px 0 16px; color: white; font-size: 1.1rem; font-weight: 700; }
+.sh-1 { background: var(--cat1); } .sh-2 { background: var(--cat2); } .sh-3 { background: var(--cat3); }
+.sh-4 { background: var(--cat4); } .sh-5 { background: var(--cat5); } .sh-6 { background: var(--cat6); } .sh-7 { background: var(--cat7); } .sh-8 { background: var(--cat8); }
+.paper-card { display: flex; gap: 16px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 14px; transition: box-shadow .2s; }
+.paper-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.07); }
+.rank-col { display: flex; flex-direction: column; align-items: center; min-width: 48px; gap: 8px; }
+.rank-num { font-size: 1.4rem; font-weight: 800; color: var(--text-secondary); }
+.rank-gold { color: var(--gold); }
+.h-badge { background: #dbeafe; color: #1e40af; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 12px; white-space: nowrap; }
+.paper-body { flex: 1; min-width: 0; }
+.paper-body h3 { font-size: 1rem; margin-bottom: 8px; line-height: 1.4; }
+.paper-body h3 a { color: var(--text); text-decoration: none; }
+.paper-body h3 a:hover { color: var(--accent); text-decoration: underline; }
+.meta-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.pill { font-size: 0.72rem; padding: 2px 8px; border-radius: 10px; background: #f1f5f9; color: var(--text-secondary); }
+.authors { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 10px; }
+.contrib-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--accent); margin-bottom: 6px; }
+.contrib-list { list-style: none; padding: 0; }
+.contrib-list li { font-size: 0.88rem; padding: 3px 0; color: var(--text-secondary); }
+.contrib-list li::before { content: "\25B8 "; color: var(--accent); font-weight: bold; }
+details { margin-top: 10px; }
+summary { font-size: 0.82rem; color: var(--accent); cursor: pointer; font-weight: 600; }
+details .abstract-text { font-size: 0.84rem; color: var(--text-secondary); margin-top: 8px; line-height: 1.6; }
+footer { text-align: center; padding: 40px 20px; font-size: 0.8rem; color: #999; }
+@media (max-width: 600px) {
+  .paper-card { flex-direction: column; }
+  .rank-col { flex-direction: row; }
+  header h1 { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <h1>🤖 Robotics arXiv Digest</h1>
+  <div class="date">December 1, 2026</div>
+  <div class="header-stats">
+    <span class="stat">30 papers</span>
+    <span class="stat">8 research areas</span>
+    <span class="stat badge-claude">Generated by Claude</span>
+  </div>
+</header>
+<section class="landscape">
+  <h2>Research Landscape</h2>
+  <p>The dominant thread today is the <strong>world action model</strong> and how to get the most out of a frozen predictive backbone. <strong>JAM (#1)</strong> and <strong>WAMs as Semi-Supervised Learners (#30)</strong> arrive independently at the same conclusion: the value of predicting future video lies in pretraining, not in generating futures at test time. JAM shows its coupled weights can run as an action-only policy without loss, while #30 shows the action readout needs only a few labeled demos once the future predictor has absorbed cheap video-only data. Several papers then treat the frozen model as a platform to adapt with a small add-on: <strong>RegiSteer (#2)</strong> steers VLAs through newly found 'action register' tokens, <strong>LeWM Goal Metrics (#15)</strong> learns only a goal projector, <strong>ReKAP (#21)</strong> adds an online linear error corrector, and <strong>CRC (#27)</strong> compresses a cloud VLM into a few latent tokens for a small onboard policy. <strong>Xiaomi-Robotics-U1 (#28)</strong> covers the data side, with multi-view editing that lifts real-robot out-of-distribution success from 11.1% to 82.2%.</p>
+  <p>A second, notably skeptical theme is <strong>whether our evaluations measure what we think</strong>. <strong>READ (#7)</strong> shows that driving VLMs use LiDAR grids without faithfully reading them. The <strong>agentic-frameworks review (#18)</strong> finds 11 of 21 systems rely on an unvalidated LLM success judge and no two share a benchmark. <strong>UAV-ON 2.0 (#4)</strong> separates reaching the goal region from completing the task and finds a large gap, and <strong>ReKAP (#21)</strong> shows better forecasts do not reliably give better control. On the human side, <strong>#29</strong> finds lay users would rather do tasks themselves than instruct a VLA, while <strong>Supervise-Intervene-Improve (#9)</strong> measures how quickly one operator's attention runs out across a fleet. Together they argue that the bottleneck is shifting from model capability to trustworthy measurement and usable human interfaces. <strong>GigaEvo-Robotics (#26)</strong> offers a counterpoint on method, using paired parent/offspring rollouts as a cleaner selection signal than independent trials.</p>
+  <p>Third, the estimation and control papers converge on <strong>getting uncertainty right rather than just reducing error</strong>. Invariant EKFs appear twice (<strong>#5</strong> for active SLAM and <strong>DUAL-Fusion #12</strong>), <strong>#24</strong> models process-measurement cross-covariance that a standard EKF ignores, <strong>USGLoc (#20)</strong> outputs calibrated pose distributions from an evidential Gaussian map, and <strong>Coherent GP-MPPI (#8)</strong> samples whole dynamics functions so persistent model error isn't averaged away. Meanwhile <strong>FLINT (#13)</strong> and <strong>THD (#10)</strong> push planning toward real-time speeds (tens of ms; 160 Hz), and <strong>Perceptive Loco-Manipulation (#25)</strong> provides the kind of precise whole-body interface such planners and foundation models could call in the wild. The direction looks like large pretrained predictors on top, lightweight adapters in the middle, and fast, uncertainty-honest estimation and control underneath.</p>
+</section>
+<h2 style="font-size:1.2rem;margin-bottom:14px;">Papers by Research Area</h2>
+<div class="category-grid">
+<div class="category-card cat-border-1"><h3>World Models &amp; VLA Policies</h3><div class="cat-desc">Joint world-action pretraining, steering and adapting frozen policies, cloud/edge splits and generative data augmentation.</div><ul><li>#1 JAM</li><li>#2 RegiSteer</li><li>#30 WAMs as SSIL Learners</li><li>#27 CRC Cloud-Assisted VLA</li><li>#28 Xiaomi-Robotics-U1</li><li>#15 LeWM Goal Metrics</li><li>#21 ReKAP</li></ul></div>
+<div class="category-card cat-border-2"><h3>Agentic Robot Systems</h3><div class="cat-desc">LLM agents and coding agents that orchestrate skills or evolve controller programs for long-horizon tasks.</div><ul><li>#18 Agentic Robot Frameworks Review</li><li>#26 GigaEvo-Robotics</li></ul></div>
+<div class="category-card cat-border-3"><h3>Planning, Optimization &amp; Control</h3><div class="cat-desc">Fast trajectory optimization, logarithmic-cost diffusion planning and risk-aware MPPI under learned dynamics.</div><ul><li>#13 FLINT</li><li>#10 Temporal Hierarchical Diffusion</li><li>#8 Coherent GP-MPPI</li></ul></div>
+<div class="category-card cat-border-4"><h3>Dexterous &amp; Whole-Body Manipulation</h3><div class="cat-desc">Self-touch-aware multi-finger dexterity and precise manipulation on legged robots over rough terrain.</div><ul><li>#14 M-TaSA</li><li>#25 Perceptive Loco-Manipulation</li></ul></div>
+<div class="category-card cat-border-5"><h3>Human-in-the-Loop &amp; HRI</h3><div class="cat-desc">Fleet oversight interfaces, lay users teaching VLAs, rehabilitation guidance and a resilience-reflection companion robot.</div><ul><li>#9 Supervise-Intervene-Improve</li><li>#29 Public Teaching VLAs</li><li>#17 Therapist-Patient Factors</li><li>#22 ReMI</li></ul></div>
+<div class="category-card cat-border-6"><h3>Aerial &amp; Multi-Robot Systems</h3><div class="cat-desc">Aerial occupancy world models, realistic UAV ObjectNav, drone task allocation and network-aware multi-agent path finding.</div><ul><li>#3 AeroOcc</li><li>#4 UAV-ON 2.0</li><li>#16 Aerial Cinematography Coverage</li><li>#6 SAGIN + PANAMA MAPF</li></ul></div>
+<div class="category-card cat-border-7"><h3>Localization, SLAM &amp; State Estimation</h3><div class="cat-desc">Consistent uncertainty in filters, radar/UWB sensing for degraded conditions, evidential 3DGS localization and crop mapping.</div><ul><li>#5 RIEKF Active SLAM</li><li>#11 Anchorless UWB Radar SLAM</li><li>#12 DUAL-Fusion</li><li>#20 USGLoc</li><li>#24 Cross-Covariance EKF (AUV)</li><li>#19 AgroMap3D</li></ul></div>
+<div class="category-card cat-border-8"><h3>Multimodal Driving Perception</h3><div class="cat-desc">Testing whether driving VLMs truly read LiDAR/radar, and simulating sound alongside vision.</div><ul><li>#7 READ / Unboxed</li><li>#23 AV-Sim</li></ul></div>
+</div>
+<div class="section-header sh-1">World Models &amp; VLA Policies (7)</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num rank-gold">#1</span>
+    <span class="h-badge">h=144</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.00657v1" target="_blank" rel="noopener">Reciprocal World-Action Pretraining for Action-Only Control Across Embodiments</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span>
+      <span class="pill">👤 L. Guibas (h=144)</span>
+    </div>
+    <div class="authors">Lixuan He, Howard Ji, Howard Xiao, Chenyuan Zhou, Yang You</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Treats world and action as peer streams that exchange information via MM-DiT-style joint attention — unlike prior WAMs that condition one modality on the other or pack both into one sequence where high-dimensional video swamps the compact action signal.</li>
+      <li>Uses 2D motion tracks as an embodiment-agnostic, image-space target that makes world-action correspondence explicit and lets action-free human video contribute supervision.</li>
+      <li>Key finding: the benefit comes from bidirectional coupling during pretraining, not from imagining the future at test time — the adapted weights run as an action-only policy that matches or beats joint sampling on humanoid and mobile manipulation, saving inference compute.</li>
+      <li>One pretrained model adapts to single-arm, bimanual, mobile and humanoid embodiments across six simulation benchmark families; clamping the world stream to an observed future yields an inverse-dynamics model whose edge grows with pretraining.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">World Action Models (WAMs), which jointly predict future observations and robot actions, have emerged as a promising paradigm for generalist robot control. Their effectiveness is closely tied to how world and action predictions are coupled during pretraining. Existing WAMs condition one modality on the other, merge both into a shared token sequence, or use multi-stream joint attention between world, action, and text. However, these designs restrict information to one direction or let the high-dimensional world signal dominate the compact action signal. We introduce JAM (Joint World-Action Modeling), a WAM pretraining framework in which world and action streams exchange information through MM-DiT-style joint attention, while text conditions both streams. JAM further uses 2D Motion Tracks to provide an embodiment-agnostic image-space target that makes world-action correspondence explicit and extends supervision to action-free human videos. Pretrained primarily on action-labeled robot data, JAM scales consistently with compute and model capacity. Across six simulation benchmark families and real-world experiments, the same pretrained JAM model adapts to single-arm, bimanual, mobile, and humanoid embodiments. The benefit of coupling comes from pretraining, not from generating the future at test time: coupling in both directions improves closed-loop success over decoupled streams, whereas either direction alone does not, and without retraining the adapted weights act as an action-only policy that matches or exceeds joint sampling on humanoid and mobile manipulation. Clamping the world stream to an observed future yields an inverse-dynamics model whose advantage over the policy grows with pretraining.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num rank-gold">#2</span>
+    <span class="h-badge">h=142</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01958v1" target="_blank" rel="noopener">Steering Policies with Emergent Registers</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.CV</span><span class="pill">cs.RO</span>
+      <span class="pill">👤 B. Schiele (h=142)</span>
+    </div>
+    <div class="authors">Bahri Batuhan Bilecen, Korrawe Karunratanakul, Vasileios Choutas, Thabo Beeler, Bernt Schiele</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Discovers &#x27;action registers&#x27;: VLA action tokens attend heavily to visually uninformative patches (like ViT registers), and masking them shifts trajectories more than masking task-relevant patches.</li>
+      <li>Steers through the VLM backbone&#x27;s visual representations instead of the action generator&#x27;s latent noise or flow dynamics, as prior steering methods do — so it applies across both generalist and specialist VLAs.</li>
+      <li>Adds test-time residuals on register tokens to push a frozen policy in a desired Cartesian direction while leaving fine-grained manipulation to the policy, with no weight updates.</li>
+      <li>Robust to noisy spatial guidance and supports keep-out regions, giving deployed VLAs a cheap correction and safety knob.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Vision-language-action (VLA) policies acquire rich manipulation skills, yet deployment may require using these skills in ways not seen during training, such as manipulating new objects, correcting an ongoing reach, or avoiding a designated region. Test-time steering can provide guidance to the policy for these issues without retraining. Prior steering methods largely modify the action-generation process, such as its latent noise or flow dynamics. We instead ask whether steering can act through visual representations within the VLM backbone. Across multiple VLAs, we find that action tokens concentrate attention on visually uninformative image patches, resembling registers in Vision Transformers. We call these action registers. Surprisingly, masking attention to action registers changes predicted trajectories far more than masking attention to task-relevant image tokens. We therefore introduce RegiSteer, which applies test-time residuals to action registers to steer frozen VLAs toward desired Cartesian directions while leaving detailed manipulation to the policy. RegiSteer improves manipulation across generalist and specialist policies without weight updates, remains robust to noisy spatial guidance, and supports spatial safety constraints.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#30</span>
+    <span class="h-badge">h=17</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.02020v1" target="_blank" rel="noopener">World Action Models Are Strong Semi-Supervised Imitation Learners</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.CV</span><span class="pill">cs.LG</span><span class="pill">cs.RO</span>
+      <span class="pill">👤 Zheda Mai (h=17)</span>
+    </div>
+    <div class="authors">Jiachen Jiang, Zheda Mai, Huminhao Zhu, Yifei Yao, Zhihui Zhu</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Shows a WAM post-trained on a few video-action demos plus many video-only demos matches one trained with actions for every demo on two simulated benchmarks, while the small labeled set alone falls far behind.</li>
+      <li>Unlike earlier semi-supervised imitation methods, no inferred (pseudo-labeled) actions are needed — the video-prediction stream absorbs unlabeled demos directly.</li>
+      <li>Probes and causal tests split the policy into a data-hungry future predictor and a data-light action readout, explaining why the recipe works.</li>
+      <li>Turns this into a collection rule: record cheap video-only demos first, add teleoperated action demos only where the readout fails to transfer — consistent with JAM&#x27;s (#1) claim that the value lives in world-model pretraining.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">World action models (WAMs) jointly predict future video and robot actions, but post-training them relies on costly teleoperated actions for every demonstration. Semi-supervised imitation learning (SSIL) instead learns from a small set of video-action demonstrations and a much larger set of video-only demonstrations of the same tasks. We show on two simulated benchmarks that a WAM post-trained in this setting matches one post-trained with all actions, whereas the small video-action set alone falls far behind. Unlike earlier SSIL methods, the WAM needs no inferred actions. To understand the mechanism, we design probes and causal tests and find that the two parts of the policy need different amounts of data to generalize. Future prediction maps the current frame to an imagined future and needs many videos, which many video-only demonstrations supply. The action readout maps this future to actions and needs only a few video-action demonstrations. This suggests a collection rule: for a new condition, record video-only demonstrations first and add a few video-action demonstrations only where the readout does not transfer.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#27</span>
+    <span class="h-badge">h=24</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.00984v1" target="_blank" rel="noopener">Resource-Efficient Cloud-Assisted VLA Robot Manipulation Robust Against Communication Delay</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span><span class="pill">cs.LG</span><span class="pill">cs.NI</span>
+      <span class="pill">👤 Takayuki Nishio (h=24)</span>
+    </div>
+    <div class="authors">Shohei Kamiguchi, Takayuki Nishio</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Splits control between a cloud VLM and a small on-robot VLA: the server returns a handful of latent tokens compressed from the VLM&#x27;s internal state, which replace the language instruction as the small policy&#x27;s conditioning.</li>
+      <li>Unlike synchronous remote execution, the robot keeps acting on its latest local observation, taking network delay out of the control loop; both models are trained end-to-end with simulated delays.</li>
+      <li>Reaches 91% success on LIBERO-Long while querying the server only once per second — higher than synchronous remote π0.5 at roughly a quarter of its server occupancy, which matters when fleets share GPU servers.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Vision-Language-Action (VLA) models built on large vision-language models (VLMs) are difficult to run within the control period on a robot&#x27;s onboard computer, and executing them on a remote server places the communication delay in the control loop and loads the server in proportion to the query rate. This paper proposes Cloud-assisted Robot Control (CRC), in which a VLM on a remote server cooperates with a small VLA on the robot under the constraint that the robot sends an observation only once per transmission period. The server returns a small number of latent tokens compressed from the internal representation of the VLM, and the small VLA takes them in place of the language instruction and generates actions from the latest observation; both models are trained end-to-end with simulated delays. On LIBERO-Long with emulated network delay, CRC achieved a 91\% success rate even when the robot queried the server only once per second, higher than synchronous remote execution of $π_{0.5}$ at about one quarter of its server occupancy.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#28</span>
+    <span class="h-badge">h=18</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01730v1" target="_blank" rel="noopener">Xiaomi-Robotics-U1: Controllable Multi-View Generation and Editing for Embodied Intelligence</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span>
+      <span class="pill">👤 Yueze Wang (h=18)</span>
+    </div>
+    <div class="authors">Xinghang Li, Jiahang Cao, Jun Guo, Jingen Qu, Jiaxi Song</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>A 34B autoregressive editor that takes multi-view robot images plus an instruction and returns consistent multi-view edits (transfer, replace, add, remove, move) through one interface — broader than prior style-transfer-only augmentation.</li>
+      <li>Co-trained on state-conditioned scene generation from proprioception, so it learns arm configurations and cross-camera geometry; editing control is refined with VLM-rewarded GRPO and self-distillation.</li>
+      <li>Scores highest among nine general editors on a 336-case benchmark for instruction following (6.75/10) and multi-view consistency (6.54/10).</li>
+      <li>The downstream payoff: unfiltered edited data lifts XR-1 out-of-distribution success from 4.4% to 16.3% in simulation and from 11.1% to 82.2% on five real-robot tasks — augmentation as a substitute for more teleoperation.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Visual diversity is essential for learning robot policies from limited demonstrations, but language-controlled editing must preserve fine details and consistency across robot cameras. We present Xiaomi-Robotics-U1, a 34B-parameter autoregressive model for embodied multi-view editing. To our knowledge, U1 is the first general embodied editor to support shape-preserving transfer, replacement, addition, removal, and spatial movement through a single interface that takes multi-view images and an instruction and returns edited multi-view images. This extends style transfer conditioned on intermediate representations to a broader range of scene edits. We train U1 jointly on editing, state-conditioned multi-view scene generation from robot proprioception and scene descriptions, and general image synthesis. This teaches the model robot arm configurations and cross-camera geometry. We then refine editing control with VLM-rewarded GRPO and self-distillation. On a 336-case benchmark scored by Gemini 4 Argon, U1 achieves the highest scores for instruction following (6.75/10) and multi-view consistency (6.54/10) among nine general editors, including Nano Banana 2.1 and GPT-Image-2.5-Sunburst. Co-training XR-1 policies on edited observations without downstream filtering raises out-of-distribution success from 4.4% to 16.3% across 12 simulated generalization tasks in RoboDojo and from 11.1% to 82.2% across five real-robot tasks, with 1-8 hours of demonstrations per real-robot task. The augmented policies also follow instructions more reliably under visual shifts, selecting target objects while ignoring distractors. Code and checkpoints are available at https://robotics.xiaomi.com/xiaomi-robotics-u1.html.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#15</span>
+    <span class="h-badge">h=37</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01869v1" target="_blank" rel="noopener">Beyond Single Goal Images: Learning Goal Metrics for LeWorldModel Planning</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.AI</span><span class="pill">cs.RO</span>
+      <span class="pill">👤 S. Harmeling (h=37)</span>
+    </div>
+    <div class="authors">Marc Höftmann, Jan Robine, Stefan Harmeling</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Replaces single-goal-image planning with a learned cost over a set of successful outcomes, so incidental visual details in one image no longer define success.</li>
+      <li>Keeps LeWorldModel&#x27;s encoder and latent dynamics frozen and trains only a goal projector, using compactness, temporal ordering and demo-vs-corrupted-action preference losses.</li>
+      <li>Nonlinear projector reaches 90.8% / 100% / 52.3% on Push-T, Two-Rooms and OGBench-Cube, beating latent 1-NN goal-set planning by 15.2, 26.7 and 10.0 points.</li>
+      <li>Drops into the existing latent MPC loop unchanged — another instance of a shared predictive model with a small task-specific head.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">A single goal image shows both task-relevant information and incidental visual details, although many visually different outcomes may solve the same task. We extend LeWorldModel (LeWM) to plan toward sets of successful outcomes by separating predictive representations from goal-specific cost evaluation. We freeze the encoder and action-conditioned latent dynamics and learn a goal projector, used as either a linear map or a nonlinear network. The distance between a projected latent vector and the mean of projected goal examples defines the planning cost. Training combines compactness of successful examples with distribution regularization, temporal ordering along goal-reaching trajectories, and preferences for demonstrated action sequences over corrupted alternatives. The resulting cost integrates naturally into the existing latent model-predictive-control procedure without modifying the world model. Across three world-model seeds, the nonlinear projector achieves mean success rates of $90.8\%$, $100.0\%$, and $52.3\%$ on Push-T, Two-Rooms, and OGBench-Cube, respectively. It surpasses both single-goal-image LeWorldModel planning and latent 1-nearest-neighbor goal-set planning, improving over the latter by $15.2$, $26.7$, and $10.0$ percentage points under the same evaluation protocol. These results support learning task-specific planning costs while preserving a shared predictive representation.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#21</span>
+    <span class="h-badge">h=29</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.00711v1" target="_blank" rel="noopener">ReKAP: Residual Koopman Adaptation of Pretrained World Models</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span><span class="pill">cs.LG</span>
+      <span class="pill">👤 Umesh G. Vaidya (h=29)</span>
+    </div>
+    <div class="authors">Yinhong Qin, Sriram S. K. S. Narayanan, Umesh Vaidya, Luyang Zhao</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Corrects a frozen pretrained world model online with a compact error-feedback predictor (ridge regression, then recursive least squares), feeding corrected states back into its recurrent history instead of retraining.</li>
+      <li>Affine correction cuts 50-step forecast error by 62% (ANYmal D) and 49% (Unitree Go1) under a held-out policy, but terrain shifts can make it harmful at long horizons, and Koopman/RBF/polynomial dictionaries don&#x27;t consistently help.</li>
+      <li>Valuable as a map of when adaptation pays off: better forecasts do not automatically mean better control — on a Franka FR3 it reduces unsafe plans under an unknown payload mainly with compliant control or slower replanning.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">A pretrained world model can become inaccurate when a robot changes policy, encounters new terrain, or carries an unknown load. Retraining the world model can be costly, raising two research questions: when is lightweight online correction sufficient to adapt a pretrained world model, and when does improved prediction translate into better robot performance? To explore these questions, we introduce a compact error-feedback predictor that is fitted by ridge regression and adapted using recursive least squares, with corrected states fed back into the model&#x27;s recurrent history. Our experiments first evaluate the effectiveness of online correction for quadruped locomotion. On simulated ANYmal D and Unitree Go1, affine correction reduces the cumulative squared base-state error over 50-step forecasts by 62% and 49% respectively under a held-out policy. However, the benefits of correction are not universal. Under friction shifts, gains depend on the robot and prediction horizon; terrain changes can make correction harmful at longer horizons. Nonlinear polynomial, RBF, and Koopman-autoencoder dictionaries do not consistently improve on affine correction, whereas access to the world model&#x27;s hidden state improves prediction. Beyond forecasting accuracy, we further investigate whether correction improves downstream planning and policy adaptation. In Franka FR3 planning, correction reduces the number of unsafe plans accepted under an unknown payload, with the greatest closed-loop benefits under compliant control or slower replanning. For policy adaptation, polynomial correction improves ANYmal return with a frozen model and 24-step imagination, but retraining or longer imagination reduces its additional benefit. These results identify useful operating conditions for online correction and distinguish improved forecasting from improved control.</div>
+    </details>
+  </div>
+</div>
+<div class="section-header sh-2">Agentic Robot Systems (2)</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#18</span>
+    <span class="h-badge">h=30</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01746v1" target="_blank" rel="noopener">Agentic AI for Long-Horizon Robotic Tasks: A Qualitative Comparison of Design Approaches</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span><span class="pill">cs.AI</span>
+      <span class="pill">👤 J. Queralta (h=30)</span>
+    </div>
+    <div class="authors">Michal Johnson, Charith Munasinghe, Lei Fu, Jorge Peña Queralta, Thomas Michael Bohnert</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Classifies 21 LLM-agent robot frameworks along five axes — planning structure, feedback loop, grounding, memory persistence, agent topology — giving a shared vocabulary for a fragmented literature.</li>
+      <li>Eight papers beat a VLA on the same tasks, but the evidence cannot attribute the gains to any particular design choice.</li>
+      <li>Flags a measurement gap: 11 frameworks rely on a foundation model to judge step success, yet only one reports that judge&#x27;s accuracy, and no two frameworks share a benchmark.</li>
+      <li>Proposes a controlled evaluation protocol: fix the executor, skill library and model, vary one design dimension at a time, and report success-check accuracy and loop cost alongside task success.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Large language models (LLMs) have given rise to digital agents that plan, call tools and reflect on their own outputs. A growing number of robot frameworks transfer this pattern to long-horizon physical tasks, using a foundation model that repeatedly decides which skill, tool or subgoal to execute next while lower-level policies or traditional controllers produce the motion. This paper analyses twenty-one such agentic robot frameworks and classifies them along five design dimensions: planning structure, feedback loop, grounding, memory persistence and agent topology. Because the frameworks differ in benchmarks, robots and metrics, we report what each paper&#x27;s own experiments and ablations show and look for patterns across them. Our main observation is that eight papers compare their framework against a vision-language-action (VLA) model on the same tasks, and most of them report higher success, although the evidence does not show which design choices matter. Two further patterns limit what such results can tell us: eleven frameworks rely on a foundation model to judge whether a step succeeded, but only one reports how accurate this judgement is, and no two frameworks share a benchmark. We conclude that the field lacks a common protocol for evaluating agentic robot systems, because existing benchmarks rank models or policies rather than architectures. We outline one in which compared designs share the executor, the skill library and the foundation model, vary one design dimension at a time, and report the accuracy of their success check and the cost of the loop alongside task success.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#26</span>
+    <span class="h-badge">h=24</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.02290v1" target="_blank" rel="noopener">GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span><span class="pill">cs.AI</span><span class="pill">cs.LG</span>
+      <span class="pill">👤 A. Panov (h=24)</span>
+    </div>
+    <div class="authors">Egor Cherepanov, Nikita Kachaev, Aleksandr Ermakov, Aleksei Staroverov, Anatoly Onishchenko</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Evolves executable closed-loop controller code with coding agents and quality-diversity search, rather than training a neural policy end-to-end.</li>
+      <li>Evaluates parent and offspring on identical task configurations, so paired rollouts separate real improvements from regressions and seed noise — a cleaner selection signal than independent evaluation.</li>
+      <li>Distils search experience into a persistent library of skills, textual insights and complete planners, letting later searches build on earlier solutions.</li>
+      <li>Q-score of 0.689 across 14 BEHAVIOR-1K tasks, zero-shot use in unseen RoboCasa365 kitchens, and 98.36% success across 90 MIKASA-Robo-VLA memory tasks.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Developing reliable robot controllers for long-horizon manipulation requires iterative debugging, task-specific adaptation, and the reuse of previously acquired capabilities. We introduce GigaEvo-Robotics, an agentic evolutionary framework for the automated development, refinement, and reuse of robot controllers. The framework combines coding agents, rollout-driven program refinement, and quality-diversity search to evolve executable closed-loop controllers operating on RGB or RGB-D observations and proprioception. Evaluating each offspring and its parent on identical task configurations yields paired rollouts that reveal improvements and regressions and guide evolutionary selection. Experience accumulated during search is distilled into a persistent library of executable skills, textual insights, and complete planners, allowing subsequent searches to build upon previously developed solutions. We conduct an extensive evaluation of GigaEvo-Robotics on long-horizon mobile manipulation, with evolved planners achieving a mean task-level Q-score of 0.689 across the 14 reported BEHAVIOR-1K tasks and perform manipulation tasks in previously unseen RoboCasa365 kitchens without further adaptation. We also evaluate real-to-sim-to-real transfer across different robot embodiments and test the controllers on memory-intensive tabletop tasks, where they achieve 98.36% success across 90 MIKASA-Robo-VLA tasks and 99.63% on RoboMME Original. Project website: https://gigaevo-robotics.github.io</div>
+    </details>
+  </div>
+</div>
+<div class="section-header sh-3">Planning, Optimization &amp; Control (3)</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#13</span>
+    <span class="h-badge">h=42</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.00757v1" target="_blank" rel="noopener">FLINT: Finite-Time Heat-Flow Integration for Nonconvex Trajectory Optimization</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span><span class="pill">eess.SY</span><span class="pill">math.OC</span>
+      <span class="pill">👤 Ram Vasudevan (h=42)</span>
+    </div>
+    <div class="authors">Ram Vasudevan, Ryan Tsai, Seth Isaacson, Cesar E. Ramos Chuquiure</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Solves trajectory optimization by numerically simulating the Affine Geometric Heat Flow — a PDE that drives trajectories toward low cost — with adaptive steps and augmented-Lagrangian constraint handling.</li>
+      <li>Unlike typical nonlinear solvers, it comes with finite-time bounds on the steps needed to reach a stationarity tolerance, plus a bound on how faithfully the recovered inputs reproduce the plan.</li>
+      <li>Solves constrained problems in tens of milliseconds on a 7-joint arm, a mobile manipulator in point-cloud scenes and a 22-joint humanoid — one to four orders of magnitude faster than other optimizers at comparable or better success.</li>
+      <li>That speed makes full trajectory optimization usable inside control loops and learning pipelines rather than only offline.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Trajectory optimization can synthesize highly dynamic robot behaviors, but computing these trajectories under collision, contact, and input constraints can take seconds to minutes. Reducing solve times to milliseconds could enable robots to replan as their environment changes and would allow trajectory optimization to run inside control loops or learning pipelines. To address this gap, this paper introduces FLINT, a trajectory optimizer based on the Affine Geometric Heat Flow, a partial differential equation whose evolution drives trajectories toward low-cost solutions. FLINT uses an adaptive step numerical simulation scheme to construct a solution to the affine geometric heat flow and an augmented-Lagrangian method to handle constraints. Motivated by the theory of finite-time gradient flows, this paper bounds the steps FLINT needs to reach a chosen stationarity tolerance for each augmented Lagrangian subproblem. In addition, this paper shows how to compute control inputs from the planned trajectory and bound how closely those inputs reproduce the planned motion in the robot model. Experiments on a 7-joint arm, a mobile manipulator in point-cloud scenes, and a 22-joint humanoid demonstrate FLINT computes constrained trajectories in tens of milliseconds, between one and four orders of magnitude faster than other trajectory optimizers while maintaining comparable or better success rates. The project page can be found at https://roahmlab.github.io/FLINT/.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#10</span>
+    <span class="h-badge">h=47</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.00910v1" target="_blank" rel="noopener">Long-Horizon Online Planning via Temporal Hierarchical Diffusion</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span>
+      <span class="pill">👤 D. Kulić (h=47)</span>
+    </div>
+    <div class="authors">Juyan Zhang, Rhys Newbury, Tin Tran, Hanna Kurniawati, Dana Kulic</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Tree-structured diffusion planner: first samples sparse waypoints to the goal, then recursively refines the leftmost segment until it is dense enough to execute.</li>
+      <li>Removes the external value function that sequential fixed-segment diffusion planners need for long horizons, because the coarse waypoints already encode goal progress.</li>
+      <li>Reuses earlier waypoints as subgoals while the robot executes, so each replanning step costs O(log T) instead of regenerating the whole trajectory.</li>
+      <li>Outperforms flat and hierarchical diffusion baselines on long 2D mazes and plans in joint space at up to 160 Hz on a real 7-DoF Franka Panda.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Learning to plan from demonstrations removes the need for hand-specified environment and robot models, with diffusion planners well suited because they capture multimodal trajectory data. However, generating long trajectories online with these planners is computationally expensive. This leads to methods that generate fixed-length trajectory segments sequentially instead, and rely on external goal-aware guidance, such as a value function, to complete long-horizon tasks. We introduce Temporal Hierarchical Diffusion (THD), a tree-structured diffusion planner that removes this reliance. THD first generates sparse waypoints to the goal, then left-recursively generates intermediate waypoints until the immediate segment is dense. The robot executes this dense segment while planning continues online, reusing previously generated waypoints as goals, so each planning step costs $\mathcal{O}(\log T)$ for a trajectory of length $T$. We examine whether THD generates valid plans and whether plan quality and efficiency are preserved without a value function. Without a value function, experiments show that THD outperforms other diffusion baselines on long-horizon 2D maze navigation. On a physical 7-DoF Franka Emika Panda, it plans in joint space at up to 160\,Hz and outperforms both flat and hierarchical diffusion baselines.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#8</span>
+    <span class="h-badge">h=54</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.02311v1" target="_blank" rel="noopener">Risk-Aware Off-Road Obstacle Avoidance With Coherent Gaussian-Process Sampling</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span><span class="pill">eess.SY</span>
+      <span class="pill">👤 S. Hirche (h=54)</span>
+    </div>
+    <div class="authors">Nobuaki Aoki, Hojin Lee, Stefan Sosnowski, Sandra Hirche</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Samples whole GP posterior functions and evaluates each consistently along the horizon, instead of drawing independent residual errors at every step — which wrongly averages away persistent model error.</li>
+      <li>Scores each control sequence by the CVaR of its maximum obstacle-clearance shortfall across sampled rollouts, a tail-risk measure suited to collisions.</li>
+      <li>Higher collision-free goal-reaching rate than three uncertainty-aware baselines in high-fidelity off-road vehicle simulation; matched ablations show coherent sampling changes risk estimates, choices and outcomes.</li>
+      <li>68.6 ms mean compute on an RTX 2080 Ti, enough for 10 Hz control.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Autonomous off-road vehicles must avoid obstacles while maintaining progress despite uncertain terrain-dependent dynamics. Motion prediction errors can accumulate over a maneuver, making accurate uncertainty propagation essential for evaluating collision risk. Gaussian processes (GPs) can learn residual dynamics online and quantify model uncertainty. However, sampling residual errors independently at successive prediction steps can misrepresent the effects of persistent model errors on future trajectories. We propose a risk-aware model predictive path integral (MPPI) controller that propagates this uncertainty through coherent GP posterior-function sampling: each sampled residual dynamics function is evaluated consistently along the prediction horizon. For each evaluated control sequence, we compute the maximum obstacle-clearance shortfall in each sampled rollout and aggregate these losses using the conditional value at risk (CVaR). Selective risk evaluation limits computation, while feasibility checks guide action selection. In high-fidelity multibody vehicle simulations, the proposed controller achieves higher collision-free goal-reaching rates than three uncertainty-aware control baselines. Matched comparisons with stepwise-independent sampling show that preserving GP posterior dependence affects risk estimates, control selection, and navigation outcomes. The mean computation time is 68.6 ms on an NVIDIA RTX 2080 Ti, supporting 10-Hz control.</div>
+    </details>
+  </div>
+</div>
+<div class="section-header sh-4">Dexterous &amp; Whole-Body Manipulation (2)</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#14</span>
+    <span class="h-badge">h=40</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.00827v1" target="_blank" rel="noopener">M-TaSA: Two-Phased Deep Predictive Learning of Multi-Fingertip Tactile Sensory Attenuation for In-Hand Grasp and Manipulation</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span>
+      <span class="pill">👤 T. Ogata (h=40)</span>
+    </div>
+    <div class="authors">Pranav Ponnivalavan, Satoshi Funabashi, Alexander Schmitz, Tetsuya Ogata, Shigeki Sugano</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Borrows sensory attenuation from neuroscience: the hand first learns to predict the tactile signals of its own fingertips touching each other, then feeds that prediction to the manipulation policy.</li>
+      <li>Most dexterous systems avoid finger-finger contact; this lets the hand exploit self-contact while telling it apart from object contact, extending earlier two-finger attenuation work to four fingers.</li>
+      <li>On a 16-DoF Allegro Hand with uSkin sensors, success rises from 46% to 70% overall and from 41% to 64% on eight unseen objects.</li>
+      <li>Motion diagnostics show task-specific changes in finger support and release, not simply stronger grasping.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Humans coordinate multiple fingers during manip- ulation while distinguishing self-generated touch from object contact. Robots often avoid self-contact, limiting dexterity. Inspired by sensory attenuation, we propose M-TaSA, which separates self-touch learning from task learning to support multi-finger grasping and manipulation: the robot first learns to predict self-touch, the tactile signals produced when its own fingers contact each other, and this prediction is then supplied to the manipulation policy. Phase I learns this self-touch prediction across all fingertips from proprioception and recent tactile history, studying contrastive contact representations, model architecture, input selection, and temporal alignment. Phase II freezes this learned body reference and supplies its predictions alongside raw tactile observations to a recurrent motion learner. We evaluate the approach on a four-fingered, 16-DOF Allegro Hand equipped with XELA uSkin fingertip sensors. Demonstrations cover rugby rotation, sheet extraction, bolt-head turning, and small-bolt turning, with evaluation across 13 objects, including eight unseen during training. Over ten trials per object and policy, self-touch conditioning increases overall success from 46% to 70% and unseen-object success from 41% to 64%. Motion diagnostics reveal task-dependent changes in finger support, release, and coordination rather than uniformly stronger contact or smoother motion. Contrastive training comparisons provide additional evidence about the learned self-touch reference. These results extend tactile sensory attenuation beyond two-finger precision manipulation and demonstrate its usefulness for dexterous multi- finger grasping and manipulation across objects and tasks.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#25</span>
+    <span class="h-badge">h=25</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.00607v1" target="_blank" rel="noopener">Perceptive whole-body loco-manipulation in the wild</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span>
+      <span class="pill">👤 C. Gehring (h=25)</span>
+    </div>
+    <div class="authors">Aravind Elanjimattathil Vijayan, Emilio Palma, Andrei Cramariuc, Christian Gehring, Marco Hutter</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>One perceptive whole-body policy that combines rough-terrain locomotion with precise end-effector twist tracking — earlier legged manipulators traded one for the other.</li>
+      <li>Precision comes from a terrain-adaptive control frame, constant-twist training via screw interpolation, and compensating end-effector commands for base motion.</li>
+      <li>Writes cursive text while climbing outdoor stairs (4.9 cm mean error), throws objects at up to 7.7 m/s, opens a high-torque valve and pushes a 30 kg package, with 1.58 cm / 0.91° average hardware precision.</li>
+      <li>Works on both quadruped-with-arm and humanoid platforms, positioning it as a low-level interface that task planners or foundation models can call.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Legged manipulators have the promise to excel in unstructured environments, yet existing systems remain confined to flat ground, stationary tasks, or suffer from low precision. We present a perceptive whole-body policy that unifies the capabilities of the best existing rough-terrain locomotion policies with precise task-space end-effector twist tracking. Precision is achieved through a combination of the following techniques: expressing manipulation references in a terrain-adaptive control frame, training with constant-twist trajectories via screw linear interpolation, and compensating for base motion in end-effector twist commands. By abstracting terrain traversal and dynamic coordination into a unified control interface, we expand the horizon of future task-level planners and foundation models to execute manipulation tasks anywhere in the wild. Our approach is validated through the execution of multiple high-level skills on rough terrain, from writing cursive text while climbing outdoor stairs with a mean error of 4.9 cm, throwing objects from rough ground at end-effector speeds of up to 7.7 ms$^{-1}$, and to reaching timed targets on wet stairs with a median error of 3.4 cm. Under teleoperation, the same controller opened a high-torque industrial valve and pushed a 30 kg package, demonstrating high-force capability and an understanding of environmental interactions. All the while, we maintain an average end-effector precision of 1.58 cm and 0.91$^\circ$ on hardware. We show that our method applies equally well to quadruped robots with an arm and humanoid robots, and thus serves as a basis for moving these platforms to rough-terrain manipulation tasks.</div>
+    </details>
+  </div>
+</div>
+<div class="section-header sh-5">Human-in-the-Loop &amp; HRI (4)</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#9</span>
+    <span class="h-badge">h=50</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.02316v1" target="_blank" rel="noopener">Supervise, Intervene, Improve: Interface Design for Human Oversight of Multiple Autonomous Robot Manipulators</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span><span class="pill">cs.HC</span>
+      <span class="pill">👤 Gerhard Neumann (h=50)</span>
+    </div>
+    <div class="authors">Enes Ulas Dincer, Gokay Toga, Atilla Alp Yavuz, Alexandra Nick, Barbara Deml</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Treats one-operator-many-robots oversight as a closed loop of supervision interface, corrective control and intervention data for policy improvement — pieces that are usually studied separately.</li>
+      <li>Three studies with 72 participants: VR point-cloud supervision gave higher recovery and shorter corrections than desktop or VR RGB, and kinesthetic teaching beat a motion controller for recovery (with setup-cost caveats).</li>
+      <li>Growing fleets from one to nine robots reduced coverage and delayed assistance, putting numbers on how far one human can stretch.</li>
+      <li>Fine-tuning on the collected intervention data raised policy success on both manipulation tasks, closing the loop.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Selective intervention could enable one operator to support multiple autonomous manipulators while collecting demonstrations for policy learning. This requires scene understanding, effective corrections, and timely assistance, yet these requirements are rarely evaluated together. We present Supervise-Intervene-Improve, a risk-informed framework connecting supervision, corrective control, and intervention-data collection. Three independent studies with 72 participants compare Desktop-RGB, VR-RGB, and VR-PointCloud supervision; Kinesthetic Teaching, Motion Controller, and FACTR corrective control; and fleets of one to nine robots. As implemented, VR-PointCloud supported higher recovery and shorter corrections than both RGB interfaces. Kinesthetic Teaching achieved higher recovery than Motion Controller in the primary analysis, qualified by preparation costs and sensitivity checks. Larger fleets reduced coverage and delayed assistance; throughput increased descriptively without a detectable primary omnibus effect. Policies fine-tuned with intervention data achieved higher success rates than the base policies on both manipulation tasks. Together, these findings connect effective supervision and timely corrective assistance with subsequent policy improvement, providing a path toward closing the Supervise-Intervene-Improve loop.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#29</span>
+    <span class="h-badge">h=17</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.02385v1" target="_blank" rel="noopener">Can the General Public Teach Robots Using Vision-Language-Action Models? A Study on the Utility of VLAs and Data Collection Interfaces for Diverse User Populations</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span><span class="pill">cs.AI</span>
+      <span class="pill">👤 Nakul Gopalan (h=17)</span>
+    </div>
+    <div class="authors">Weiwei Gu, Prabin Kumar Rath, Prabhath Adireddi, Kartikay Milind Pangaonkar, Anmol Gupta</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Asks whether non-experts can actually use VLAs: within-subject studies with 24 younger and 12 older adults using GELLO and a VR headset.</li>
+      <li>Both groups preferred doing tasks themselves over instructing a VLA robot, reporting lower workload and higher trust (p &lt; .001 for younger, p &lt; .05 for older adults).</li>
+      <li>When teaching, the chosen task significantly affected downstream VLA performance (p &lt; .005) while the interface did not (p = .051) — suggesting interface engineering is not the main bottleneck.</li>
+      <li>Younger adults voluntarily kept teaching for about 7.4 minutes and 10 demonstrations, so crowd-sourced demos look plausible even though VLA command-following isn&#x27;t yet trusted.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Recent vision-language-action (VLA) models have shown promising capabilities for learning general-purpose robotic behaviors from large-scale expert demonstrations and few-shot fine-tuning. However, little is studied about how effectively the general population can control and teach novel skills to robots using these general-purpose VLA models. We investigate these questions with a state-of-the-art VLA, and two widely used robot demonstration interfaces -- GELLO and a VR headset, through two separate within-subjects experiments targeting younger (YAs) (N=24) and older adults (OAs) (N=12). We find that both YAs and OAs favor performing the tabletop manipulation tasks themselves over instructing the VLA-controlled robot. Both populations report significantly lower workload (p&lt;.05 for both) and significantly higher trust (p&lt;.001 for younger adults; p&lt;.05 for older adults) for manually completing the tasks themselves compared with verbal instruction. When teaching the robots for YAs, the task being taught significantly affects downstream VLA performance (p&lt;.005), whereas the choice of teaching interface does not (p=.051), suggesting that task characteristics play a more prominent role in learning outcomes than the interface used to collect demonstrations. Additionally, younger adults are willing to voluntarily invest time and effort in teaching the VLA through teleoperation, spending an average of 7.44 minutes (SD=6.47) and providing average 10.00 demonstrations (SD=10.04) when given the opportunity to continue teaching. Overall, our results reveal a gap between the promise of general-purpose robot learning and general users&#x27; ability to command and teach robots within such a paradigm.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#17</span>
+    <span class="h-badge">h=31</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01101v1" target="_blank" rel="noopener">Exploring Factors in Physical Therapist-Patient Interaction for Neurorehabilitation Robotics</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span>
+      <span class="pill">👤 D. Oetomo (h=31)</span>
+    </div>
+    <div class="authors">Jia Quan Loh, Vincent Crocher, Marlena Klaic, Denny Oetomo, Ying Tan</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Links clinical guidelines and robot learning: catalogs the factors that shape therapists&#x27; hands-on guidance and compares them with the inputs typical robot-mediated interaction studies use.</li>
+      <li>Reanalyzes seven trainee therapist-patient pairs, reconstructing therapist torques on held-out task variations from five input sets.</li>
+      <li>Joint position plus velocity beats any single input, with little added from time — concrete guidance for feature choice when learning therapist behavior.</li>
+      <li>Candidly, even the best model falls outside demonstration variability, signalling missing factors still to be identified.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Rehabilitation robots help neurologically impaired individuals to practise repeated movements during therapy. Robot-mediated physical human human interaction (RHHI) allows therapists to guide patient movement and measure interactions via a robot, but applying that guidance under changed task conditions require new demonstrations. Enabling unsupervised robot performance that resembles how therapists perform under various conditions requires understanding the underlying physical therapist-patient interaction. To address this, we first reviewed clinical literature and stroke rehabilitation guidelines to identify factors that shape hands-on guidance and compared these factors with common inputs used in RHHI experiments. We then reanalysed an existing dataset, consisting of seven physiotherapy trainee pairs role-playing therapists and patients, to compare the reconstruction of therapist-applied torques in held-out task variations using five input sets: joint position, joint velocity, and time individually, joint position with velocity, and all three together. While even the best reconstructions fell outside the variability observed across repeated demonstrations of each trainee, combining joint position and velocity reconstructed torques more accurately than any single input, with little added benefit after including time. These findings support using both joint position and velocity as inputs when learning hands-on guidance across variations of upper-limb rehabilitation tasks.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#22</span>
+    <span class="h-badge">h=25</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.02262v1" target="_blank" rel="noopener">Robot to Elicit Resilience Reflection for Individuals Living with Cognitive Decline</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span>
+      <span class="pill">👤 Patrícia Alves-Oliveira (h=25)</span>
+    </div>
+    <div class="authors">Long-Jing Hsu, Josue Xavier Torres-Fonseca, Janice Bays, Joyce Chai, Patricia Alves-Oliveira</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Embodied conversational robot that detects coping statements and prompts people living with cognitive impairment to reflect on past challenges and how they adapted.</li>
+      <li>Co-designed iteratively with dementia experts and people with lived experience rather than built from generic LLM prompting.</li>
+      <li>Its structured resilience-oriented dialogue manager improved conversation timing and trajectory over unstructured end-to-end prompting.</li>
+      <li>Lab and in-home deployments elicited discussion about relationships, internal adaptation and external adaptation.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">A diagnosis of cognitive impairment can challenge one&#x27;s identity, relationships, and engagement in meaningful activities, underscoring the importance of supporting resilience, the capacity to adapt to adversity while sustaining a meaningful and valued way of life. To support resilience reflection, we present ReMI, an embodied conversational robot system that detects user statements on coping while encouraging reflection on past challenges and adaptive strategies using coherent, tone-appropriate, well-timed dialogue. Developed iteratively with dementia experts and people living with cognitive impairment, ReMI integrates these components into a unified HRI system designed to facilitate reflection on personal resilience. We found that our structured resilience-oriented dialogue manager improved conversation-level timing and trajectory relative to unstructured, end-to-end prompting, while lab and in-home deployments showed that ReMI elicited resilience-related discussion around relationships, internal adaptation, and external adaptation.</div>
+    </details>
+  </div>
+</div>
+<div class="section-header sh-6">Aerial &amp; Multi-Robot Systems (4)</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num rank-gold">#3</span>
+    <span class="h-badge">h=87</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01672v1" target="_blank" rel="noopener">AeroOcc: Geometry-Aware 4D Occupancy Generation for Aerial World Modeling</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.CV</span><span class="pill">cs.AI</span><span class="pill">cs.RO</span>
+      <span class="pill">👤 Li-Qiang Nie (h=87)</span>
+    </div>
+    <div class="authors">Jianqiang Xiao, Zhengyang Han, Xiang Deng, Zhekai Zhang, Changfeng Sun</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>First benchmark for unconditional aerial 4D semantic occupancy generation: 41,497 frames from 431 flights in 11 simulated environments, as 64×64×32 grids with explicit free and unknown states.</li>
+      <li>Driving-oriented generators assume planar motion and fixed viewpoints; GA-ESS adaptively modulates HexPlane features to handle spatially uneven aerial observations.</li>
+      <li>A 4D Geometric Anchor ties factorized plane tokens to shared space-time coordinates, and a Vertical-Motion Bridge models self-predicted altitude change without external motion inputs.</li>
+      <li>+4.07 points masked mIoU (59.80% → 63.87%) and 38.1% lower FID (85.48 → 52.95) over a retrained baseline — groundwork for predictive aerial world models.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Three-dimensional semantic occupancy provides a structured representation of scene geometry, free space, and unobserved regions, offering a promising foundation for unmanned aerial vehicle (UAV) motion planning. However, onboard sensors provide only partial observations, motivating generative models that learn the spatiotemporal distribution of aerial occupancy as a foundation for future predictive world models. Existing 4D occupancy generation methods target autonomous driving, whose planar motion and constrained viewpoints differ from aerial environments. To address this gap, we introduce AeroOcc, a benchmark and geometry-aware framework for unconditional aerial 4D semantic occupancy generation. AeroOcc contains 41,497 frames from 431 flight episodes across 11 simulated environments, represented as 64*64*32 semantic occupancy grids with explicit free and unknown states. To address the limitations of fixed HexPlane feature fusion under spatially heterogeneous aerial observations, we propose Geometry-Adaptive Explicit Spatial Synthesis (GA-ESS), which adaptively modulates spatial plane features to improve semantic occupancy reconstruction. To enhance geometric interactions during latent diffusion, we introduce a 4D Geometric Anchor that explicitly establishes correspondence among factorized plane tokens through shared space-time coordinates. A complementary Vertical-Motion Bridge models self-predicted vertical displacement without external motion conditions. Extensive experiments demonstrate a 4.07-percentage-point improvement in masked semantic reconstruction mIoU (59.80% to 63.87%) and a 38.1% reduction in generative FID (85.48 to 52.95) over a retrained baseline.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#4</span>
+    <span class="h-badge">h=87</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01021v1" target="_blank" rel="noopener">UAV-ON 2.0: Towards Realistic Aerial Object-Goal Navigation</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span><span class="pill">cs.AI</span>
+      <span class="pill">👤 Li-Qiang Nie (h=87)</span>
+    </div>
+    <div class="authors">Jianqiang Xiao, Haoxiang Shi, Guangyang Li, Xu Chen, Xiang Deng</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Extends aerial object-goal navigation to occluded and moving targets: 4,000 language-conditioned episodes over 20 map families and 35 scenes.</li>
+      <li>Replaces simulator point-to-point teleport commands with a modular stack that runs local trajectory planning and flight execution, so physical constraints count.</li>
+      <li>Separates goal-region entry, collision-free entry and task completion, exposing a large gap between reaching the region and actually finishing.</li>
+      <li>Baselines drop sharply in occluded and dynamic settings, showing current semantic agents are tuned to open, static search. Same group as AeroOcc (#3).</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Aerial object-goal navigation aims to enable unmanned aerial vehicles (UAVs) to autonomously locate semantically specified targets in large-scale outdoor environments. However, existing aerial ObjectNav benchmarks primarily focus on static targets in relatively open settings, while high-level point-to-point motion interfaces often abstract away the challenges of trajectory planning and flight execution. Consequently, these benchmarks provide limited assessment of active search under occlusion, adaptation to moving targets, and navigation under physical constraints. To address these limitations, we introduce UAV-ON 2.0, a benchmark that advances aerial ObjectNav along three complementary dimensions: occlusion-aware search, dynamic-target search, and execution-aware evaluation. UAV-ON 2.0 comprises 4,000 language-conditioned episodes spanning 20 map families and 35 scene instances, organized into three task settings--open-visible, occluded, and dynamic--with dedicated protocols for scene and object generalization. Beyond expanding the task settings, we establish a modular execution framework that connects high-level navigation decisions to local trajectory planning and flight execution, rather than relying solely on simulator-level point-to-point motion commands. Our evaluation protocol further accounts for time-varying target positions and distinguishes goal-region entry, collision-free goal-region entry, and successful task completion. Baseline evaluations reveal substantially lower success rates for semantic navigation agents in occluded and moving-target settings than in open-visible search, while exposing a pronounced gap between goal-region entry and successful task completion.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#16</span>
+    <span class="h-badge">h=32</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01700v1" target="_blank" rel="noopener">Optimal coverage of outdoor events using aerial robots</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span><span class="pill">cs.CG</span><span class="pill">cs.DS</span>
+      <span class="pill">👤 O. Aichholzer (h=32)</span>
+    </div>
+    <div class="authors">O. Aichholzer, L. E. Caraballo, J. M. Díaz-Báñez, R. Fabila-Monroy, I. Parada</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Formalizes multi-drone aerial cinematography as assigning time-windowed shooting tasks to maximize total filmed time.</li>
+      <li>Proves polynomial-time solvability for k drones without battery limits, and for a single drone that must periodically return to a base station to recharge.</li>
+      <li>Sharpens the complexity boundary — the general k-drone limited-battery case is NP-hard — so planners know which cases they can solve exactly.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Task allocation is an important aspect of many multi-robot systems. In this paper, we consider a new task allocation problem that appears in multi-robot aerial cinematography. The main goal is to distribute a set of tasks (shooting actions) among the team members optimizing a certain objective function. The tasks are given as sequences of waypoints with associated time intervals (scenes). We prove that the task allocation problem maximizing the total filmed time by $k$ aerial robots (drones) can be solved in polynomial time when the drones do not require battery recharge. We also consider the case of a single drone with limited battery capacity that requires periodic returns to a static base station. For this scenario, we present a polynomial-time solution. In contrast, the general constrained version involving $k$ drones with limited battery endurance has recently been shown to be NP-hard.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#6</span>
+    <span class="h-badge">h=67</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01788v1" target="_blank" rel="noopener">Joint SAGIN Resource Allocation and Multi-Agent Path Finding for Digital-Twin-Supported Remote Robotic Applications</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span><span class="pill">cs.NI</span>
+      <span class="pill">👤 G. Kaddoum (h=67)</span>
+    </div>
+    <div class="authors">Irem Bor-Yaliniz, Arman Dogru, Georges Kaddoum</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Couples networking and multi-robot planning: cloud-hosted digital twins run PANAMA multi-agent path finding and push priorities to robots via a drone base station with LEO-satellite backhaul.</li>
+      <li>Derives closed-form priority-aware processor allocation, latency floors and feasibility conditions for fixed offloading and radio rates.</li>
+      <li>Defines a directed priority-inconsistency metric using source-time age of information, quantifying how stale data causes coordination conflicts.</li>
+      <li>Shows longer drone base-station lifetime from lower energy use, with an explicit estimate of the coordination cost of the added latency.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Remote multi-robot missions require computation support and timely coordination despite limited terrestrial infrastructure. In this study, we develop a space--air--ground integrated network (SAGIN) framework for digital-twin-assisted multi-agent path finding. Cloud-hosted robot twins interact with environmental twins to execute PANAMA and deliver priorities and updated models for local inference via a Drone-BS and low-Earth-orbit backhaul. PANAMA priorities are mapped to bounded computation weights without altering application-level priorities. For fixed offloading and radio rates, we derive closed-form priority-aware processor allocation, latency floors, and feasibility conditions. To quantify the coordination impact of delayed information, we model receiver caches using source-time age of information (AoI) and define a directed priority-inconsistency metric restricted to PANAMA conflict events. The framework links priority generation, resource allocation, information freshness, and coordination. The results show improved Drone-BS operational lifetime through lower energy consumption and provide an estimate of the coordination cost of the resulting latency increase.</div>
+    </details>
+  </div>
+</div>
+<div class="section-header sh-7">Localization, SLAM &amp; State Estimation (6)</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#5</span>
+    <span class="h-badge">h=84</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01506v1" target="_blank" rel="noopener">Invariant EKF Based Active SLAM for 3D Exploration with Frontier-Guided Uncertainty-Aware Action Selection</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span>
+      <span class="pill">👤 Liang Zhao (h=84)</span>
+    </div>
+    <div class="authors">Mengya Xu, Shengduo Chen, Xianjia Yu, Liang Zhao, Tomi Westerlund</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Uses a right-invariant EKF both for SLAM and for predicting each candidate action&#x27;s covariance — standard EKF underestimates uncertainty from linearization, misleading covariance-based planners.</li>
+      <li>Hybrid planner: frontier-based global sub-goals, then the action minimizing predicted covariance trace among those that move toward the sub-goal.</li>
+      <li>More accurate and consistent than EKF-based versions across environments and noise levels in MATLAB, with competitive exploration completion; validated in Gazebo and on a physical ground robot.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Active simultaneous localization and mapping (SLAM) for autonomous exploration requires balancing environment coverage and estimation accuracy. Covariance-based planning relies on uncertainty estimates, which conventional extended Kalman filter (EKF) SLAM can underestimate because of linearization errors. This paper presents a right-invariant extended Kalman filter (RIEKF) based active SLAM framework for exploration in unknown three-dimensional environments with obstacles. The framework combines frontier-based global planning with stepwise uncertainty-aware local action selection. At each step, candidate actions are first filtered by their proximity to the current sub-goal, and the action minimizing the predicted covariance trace is then selected from the retained set. RIEKF is used for both online SLAM estimation and candidate-action covariance prediction. MATLAB experiments across different environments and noise levels demonstrate improved estimation accuracy and consistency over EKF-based counterparts, together with competitive accuracy and exploration completion relative to alternative planning strategies across settings. Gazebo and physical ground-robot experiments further demonstrate the practical applicability of the framework.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#11</span>
+    <span class="h-badge">h=42</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01307v1" target="_blank" rel="noopener">Anchorless Robot SLAM with UWB Radar: Per-Reflection AoA and Metric Loop Closure</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span>
+      <span class="pill">👤 E. de Poorter (h=42)</span>
+    </div>
+    <div class="authors">Thomas Vreys, Anton Lambrecht, Adelina Giurea, Jono Vanhie-Van Gerwen, Jeroen Hoebeke</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Anchorless UWB radar SLAM from five off-the-shelf Qorvo transceivers — no custom antenna array or motion-synthesized aperture.</li>
+      <li>Measures range and angle of arrival for each reflection, giving bearing information that range-only fusion lacks, and fuses them into probabilistic occupancy submaps.</li>
+      <li>Adds metric loop closure via correlative grid matching with a score-margin test: median ATE drops from 1.562 m to 0.138 m at the highest noise level, with 98.4% loop-closure precision.</li>
+      <li>A low-cost option for smoke, dust or darkness, where cameras and LiDAR fail.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Robotic Simultaneous Localization and Mapping (SLAM) in visually degraded environments requires sensing that remains reliable when cameras and LiDAR may fail. Ultra Wideband (UWB) radar is a promising alternative, yet anchorless UWB radar SLAM struggles to estimate reflection bearings without custom antenna arrays or platform motion and lacks metric loop closure to bound accumulated odometry drift. We present an anchorless UWB radar SLAM system using five off-the-shelf Qorvo IEEE802.15.4z transceivers on a mobile robot. Each receiver measures both the range and the Angle of Arrival (AoA) of individual reflections, which the front-end fuses into probabilistic occupancy submaps. The back-end aligns local maps via correlative grid matching, accepts revisits based on the score margin over the best competing alignment, and optimizes the resulting metric constraints in a pose graph. On a 454 s recording with Motion Capture (MoCap) ground truth and injected odometry noise, loop closure reduces the median Absolute Trajectory Error (ATE) from 1.562 m to 0.138 m at the highest noise level. Accepted loop closures reach 98.4% precision with relative-pose errors of 6.5 cm and 2.7 degrees, while per-reflection AoA yields more valid loop closures and more accurate maps than range-only fusion.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#12</span>
+    <span class="h-badge">h=42</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01080v1" target="_blank" rel="noopener">DUAL-Fusion: A Deep UWB-IMU Adaptive Learning Framework for Robust Indoor Positioning</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span>
+      <span class="pill">👤 H. Myung (h=42)</span>
+    </div>
+    <div class="authors">Myeongwoo Jeong, Jinwoo Jeon, Hyun Myung</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Corrects NLOS/multipath-corrupted UWB ranges with a rectified-flow module (RF-Plus) that also predicts their uncertainty, instead of discarding them as conventional estimators do.</li>
+      <li>Closes the loop: the smoothed trajectory from a square-root invariant EKF with fixed-lag smoothing guides later corrections, whereas prior learned correctors were open-loop preprocessors.</li>
+      <li>Cuts trajectory error by 43.7% and 44.1% versus the strongest uncorrected baseline on two public quadrotor datasets under severe corruption.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">The fusion of ultra-wideband (UWB) and inertial measurement unit (IMU) sensors is widely adopted for indoor localization in GPS-denied environments, but in cluttered spaces UWB measurements are often corrupted by non-line-of-sight propagation and multipath. Conventional estimators reject or downweight corrupted measurements, discarding recoverable geometric information, whereas learning-based correction modules act as open-loop preprocessors that ignore the posterior state used for fusion. We propose DUAL-Fusion, a posterioraware UWB-IMU localization framework in which RF-Plus, a rectified-flow module, corrects corrupted UWB measurements and predicts their uncertainty; a square-root invariant extended Kalman filter with fixed-lag smoothing fuses them, and the smoothed trajectory is fed back to guide subsequent correction, closing the estimator-generator loop. Experiments on two public quadrotor datasets show that DUAL-Fusion achieves the lowest trajectory error among all compared baselines in most cases under severe UWB measurement corruption, reducing it by 43.7% and 44.1% relative to the strongest uncorrected baseline.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#20</span>
+    <span class="h-badge">h=30</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01170v1" target="_blank" rel="noopener">USGLoc: Uncertainty-Aware Visual Localization via 3D Evidential Semantic Gaussian Splatting</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.CV</span><span class="pill">cs.RO</span>
+      <span class="pill">👤 N. Chong (h=30)</span>
+    </div>
+    <div class="authors">Thanh Nguyen Canh, Xiem HoangVan, Nak Young Chong</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Visual localizer that outputs a calibrated pose distribution, not just a point estimate, so it can feed Bayesian state estimators.</li>
+      <li>Each Gaussian in the semantic 3DGS map holds a Dempster–Shafer belief with explicit vacuity (epistemic uncertainty), which drives matching, multi-hypothesis generation and residual weighting.</li>
+      <li>A tempered Laplace approximation gives a Gaussian mixture on SE(3), reduced to one Gaussian for filtering.</li>
+      <li>0.83 cm / 0.26° on 7Scenes and 0.62 cm / 0.26° on 12Scenes; its most confident queries reach 0.30 cm vs 0.46 cm for a scene-coordinate baseline — the uncertainty is genuinely informative.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Visual localization should estimate both camera pose and its uncertainty to enable principled fusion in Bayesian state estimators. Recent semantic 3D Gaussian Splatting (3DGS) localizers achieve high accuracy but return only point estimates, while uncertainty-aware mapping approaches quantify map reliability without performing localization. We present USGLoc, an evidential visual localizer that propagates map uncertainty throughout the localization pipeline and into the final pose estimate. USGLoc represents the environment with an evidential semantic Gaussian map, where each Gaussian stores a Dempster--Shafer belief over open-vocabulary semantics together with an explicit vacuity mass encoding epistemic uncertainty. Query observations are embedded in the same evidential space. Vacuity guides 2D--3D semantic matching, transforming retrieval ambiguity into multiple pose hypotheses, and further regulates correspondence selection and rendering residuals during pose refinement. A tempered Laplace approximation estimates the covariance of each refined hypothesis, producing a Gaussian-mixture posterior on $\mathrm{SE}(3)$ that is reduced to a single Gaussian for downstream filtering. Without an external pose prior, USGLoc achieves average localization errors of 0.83cm/0.26$^\circ$ on 7Scenes and 0.62cm/0.26$^\circ$ on 12Scenes. On the most confident queries in 7Scenes, USGLoc attains 0.30cm positional error, outperforming a strong scene-coordinate baseline ranked by PnP covariance (0.46cm). These results demonstrate that leveraging semantic map uncertainty improves both localization accuracy and pose uncertainty estimation.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#24</span>
+    <span class="h-badge">h=25</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01340v1" target="_blank" rel="noopener">A Physics-Informed EKF with Cross-Covariance Awareness for Underwater Navigation</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span><span class="pill">cs.AI</span>
+      <span class="pill">👤 I. Klein (h=25)</span>
+    </div>
+    <div class="authors">Arup Kumar Sahoo, Itzik Klein</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Physics-informed inertial dead-reckoning updates share error sources with the process model; a conventional EKF assumes independence and becomes overconfident.</li>
+      <li>Explicitly models process-measurement cross-covariance in the EKF for inertial/DVL underwater navigation.</li>
+      <li>34% improvement over the baseline on unseen real AUV trajectories.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Accurate underwater navigation is commonly performed using inertial sensors and a Doppler velocity log. Recently, a physics-informed inertial dead-reckoning approach offered an externally-derived inertial-based update to the navigation filter, creating a correlation between the measurement and process noise covariances. In this work, a physics-informed extended Kalman filter (EKF) with cross-covariance awareness framework is proposed for navigation of autonomous underwater vehicles (AUVs). Unlike conventional EKF that assumes independence between process and measurement errors, the proposed method explicitly incorporates the cross-covariance within the filter. This enables improved uncertainty modeling and more consistent state estimation in underwater environments. The framework is evaluated using real-world AUV trajectories. Experimental results demonstrate that the proposed cross-covariance-aware formulation consistently improves navigation accuracy. For unseen test data, the proposed method achieves an improvement of 34% over the baseline. The proposed framework provides a theoretically grounded and physically consistent solution for robust underwater inertial navigation.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#19</span>
+    <span class="h-badge">h=30</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01640v1" target="_blank" rel="noopener">AgroMap3D: Reliability-Aware Dense Mapping from Agricultural UAV Video</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.CV</span><span class="pill">cs.RO</span>
+      <span class="pill">👤 F. Pirri (h=30)</span>
+    </div>
+    <div class="authors">Javed Ahmad, Shafiq Ahmad, Dario Amiri, Fiora Pirri</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Uses a feed-forward 3D geometry model as a local provider and reconciles its relative constraints in a pose graph, rather than trusting feature matches in repetitive, low-texture crop rows.</li>
+      <li>Dual-rate reliability scoring on keyframe pairs and a denser temporal stream down-weights constraints corrupted by wind-blown vegetation while keeping its geometry in the map.</li>
+      <li>An optional uncertain global pose cue supplies metric scale; releases a 22-sequence agricultural UAV dataset and also evaluates on GrapeSLAM.</li>
+      <li>Ablations show reliability weighting lowers mean ATE beyond what provider confidence alone achieves.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Dense 3D mapping from agricultural UAV video is difficult due to repetitive crop structure, weak texture, thin vegetation, and wind-driven motion, which can make visual constraints ambiguous or temporally inconsistent. We present AgroMap3D, a reliability-aware framework that uses feed-forward 3D geometry as a local provider and reconciles relative constraints through pose-graph optimization. A dual-rate reliability mechanism evaluates stability on keyframe pairs and a denser temporal stream, down-weighting unreliable pose constraints while retaining vegetation geometry. When available, an uncertain global pose cue provides metric and field-scale context, and the refined poses assemble the local geometry into a dense map. We evaluate on our AgroMap3D dataset, comprising 22 agricultural UAV sequences, and on the public GrapeSLAM dataset using synthetically degraded global pose cues derived from trajectory references. Ablations on the AgroMap3D dataset show that local geometry reduces mean aligned trajectory error relative to the degraded cue, while reliability weighting further reduces mean absolute trajectory error relative to provider confidence alone. Qualitative reconstructions illustrate the effect of pose refinement on dense-map assembly. Further project details and resources are available at https://deepplants.github.io/agromap3d/.</div>
+    </details>
+  </div>
+</div>
+<div class="section-header sh-8">Multimodal Driving Perception (2)</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#7</span>
+    <span class="h-badge">h=66</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01612v1" target="_blank" rel="noopener">Used Is Not READ: Testing LiDAR and Radar Grounding in Driving VLMs</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.CV</span><span class="pill">cs.RO</span>
+      <span class="pill">👤 Stephan Günnemann (h=66)</span>
+    </div>
+    <div class="authors">Finn Rasmus Schäfer, Kaan Becker, Yuan Gao, Dingrui Wang, Mattia Piccinini</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Argues that ablation-style tests only show a sensor is used; READ (Replace, Erase, Anchor, Degrade) checks whether a driving VLM actually reads LiDAR/radar values by comparing it with rule-based and trained reference readers given the same evidence.</li>
+      <li>New Unboxed benchmark asks whether LiDAR-observed road regions contain obstacles missing from the supplied detections.</li>
+      <li>Under camera darkening and blur, grid-as-text reaches 69.1% balanced accuracy (+14.1 over no grid) vs 94.0% for a reference reader; swapping in another scene&#x27;s grid drops accuracy 17.2 points, yet answers follow the swap only 63% of the time.</li>
+      <li>Also finds that removing cameras overstates camera dependence compared with replacing them — a methodological warning for sensor-ablation studies.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">When poor lighting or blur hides camera detail, LiDAR and radar can still give driving vision-language models (VLMs) distance and motion measurements. Their benefit depends on how accurately the model reports them, but altering or removing an input shows only that it is used, not that it is read. We ask whether VLMs report these measurements accurately and how representation, training, and degraded or missing inputs affect their reporting. We introduce READ (Replace, Erase, Anchor, Degrade), which replaces, removes, and degrades inputs and compares answers with rule-based and trained reference readers given the same evidence. READ evaluates task accuracy, measurement reporting, sensor dependence, and robustness together, exposing failures that accuracy alone can miss. We also introduce Unboxed, a benchmark asking whether LiDAR-observed road regions contain obstacles missing from the supplied detections. We give a VLM the same top-down grid of laser-beam returns as learned vectors, an image, or text. Its answers use this grid but only partly read it. Under simulated camera darkening and blur, a grid-as-text model reaches 69.1% balanced accuracy, 14.1 points above a baseline without the grid but below a reference reader given the queried region (94.0%). Replacing the grid with another scene&#x27;s lowers its accuracy by 17.2 points, yet answers follow the replacement at a balanced rate of only 63%. Reconstruction training can lower the accuracy of learned vectors. Fogging cameras and LiDAR lowers grid-text accuracy to 51.7% and degrades even the reference readers. For learned vectors, removing cameras costs more than replacing them, overstating dependence on camera content. Learned object vectors report motion direction more reliably than velocity, while a larger VLM given the target object reports distance and motion.</div>
+    </details>
+  </div>
+</div>
+<div class="paper-card">
+  <div class="rank-col">
+    <span class="rank-num">#23</span>
+    <span class="h-badge">h=25</span>
+  </div>
+  <div class="paper-body">
+    <h3><a href="http://arxiv.org/abs/2612.01479v1" target="_blank" rel="noopener">AV-Sim: a fully customizable Audio-Visual Simulator</a></h3>
+    <div class="meta-pills">
+      <span class="pill">2026-12-01</span>
+      <span class="pill">cs.RO</span><span class="pill">cs.DL</span>
+      <span class="pill">👤 G. Costante (h=25)</span>
+    </div>
+    <div class="authors">Alberto Dionigi, Katerina Vinciguerra, Letizia Marchegiani, Gabriele Costante</div>
+    <div class="contrib-label">Core Contributions</div>
+    <ul class="contrib-list">
+      <li>Audio-visual simulator pairing photorealistic rendering with acoustic modeling and configurable sensors and environments — existing driving simulators are almost purely visual.</li>
+      <li>Demonstrated with a self-driving car detecting and localizing an approaching ambulance from its siren plus vision.</li>
+      <li>Audio representations learned only from simulated data transfer to real-world vehicle perception tasks, validating the acoustic model.</li>
+    </ul>
+    <details>
+      <summary>Show abstract</summary>
+      <div class="abstract-text">Data-driven approaches enhanced autonomous vehicle perception systems, but acquiring large-scale and annotated data for safety-critical scenarios remains a significant challenge. Yet, multi-modal perception is essential for robust scene understanding: audio cues like sirens or honks can reveal critical events that may be missed by visual sensors alone. Even if simulation platforms offer scalable and controlled alternatives, the existing solutions focus primarily on visual modalities, with limited support for audio. In this paper we introduce AV-Sim, a fully customizable audio-visual simulator that jointly integrates photorealistic visual rendering with advanced acoustic modeling. Our simulator enables the generation of realistic and synchronized multi-modal data, and offers an extensive configurability of the sensor suite and the environmental attributes. We demonstrate the platform&#x27;s utility through a use case involving a self-driving car that detects and localizes an approaching ambulance using both audio and visual cues, showcasing AV-Sim&#x27;s potential for training and testing multi-modal autonomous systems. Furthermore, we validate the acoustic simulation against real-world data, showing that representations learned exclusively from AV-Sim generated audio transfer effectively to real-world vehicle-perception tasks.</div>
+    </details>
+  </div>
+</div>
+<footer>Generated by Claude · Papers from arXiv cs.RO · Ranked by max author h-index via Semantic Scholar · 2026-12-01</footer>
+</div>
+</body>
+</html>
